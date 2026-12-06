@@ -1,0 +1,881 @@
+
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* =================================
+   1. GLOBAL THEME
+================================= */
+
+:root {
+  --bg-primary: #080d18;
+  --bg-secondary: #101827;
+  --accent: #34d399;
+  --accent-blue: #22d3ee;
+  --text-muted: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-primary);
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--accent);
+  color: #000;
+}
+
+/* =================================
+   2. SMOOTH INTERACTIONS
+================================= */
+
+a,
+button,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* =================================
+   3. SCROLL REVEAL
+================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.55s ease-out,
+    transform 0.55s ease-out;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* =================================
+   4. STAGGER ANIMATION
+================================= */
+
+.stagger > * {
+  opacity: 0;
+  transform: translate3d(0, 15px, 0);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.stagger.show > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.stagger.show > *:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.stagger.show > *:nth-child(2) {
+  transition-delay: 0.10s;
+}
+
+.stagger.show > *:nth-child(3) {
+  transition-delay: 0.15s;
+}
+
+.stagger.show > *:nth-child(4) {
+  transition-delay: 0.20s;
+}
+
+.stagger.show > *:nth-child(5) {
+  transition-delay: 0.25s;
+}
+
+.stagger.show > *:nth-child(6) {
+  transition-delay: 0.30s;
+}
+
+/* =================================
+   5. CARD HOVER
+================================= */
+
+.card-hover {
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(52, 211, 153, 0.5);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.hover-lift {
+  transition: transform 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+}
+
+/* =================================
+   6. PROFILE IMAGE
+================================= */
+
+.profile-image {
+  transition: transform 0.4s ease;
+}
+
+.profile-image:hover {
+  transform: scale(1.025);
+}
+
+/* =================================
+   7. BUTTON EFFECTS
+================================= */
+
+.btn {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(52, 211, 153, 0.15);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* =================================
+   8. GRADIENT TEXT
+================================= */
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    #34d399,
+    #22d3ee
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* =================================
+   9. NAVBAR LINKS
+================================= */
+
+.nav-link {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* =================================
+   10. GLASS EFFECT
+================================= */
+
+.glass-effect {
+  background: rgba(8, 13, 24, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =================================
+   11. CUSTOM SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #10b981;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #34d399;
+}
+
+/* =================================
+   12. SIGNATURE LOGO
+================================= */
+
+.modern-navbar .signature-logo .logo {
+  display: block;
+  width: 112px;
+  max-width: 112px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .modern-navbar .signature-logo .logo {
+    width: 96px;
+    max-width: 96px;
+  }
+}
+
+.signature-logo {
+  font-family: "Allura", cursive !important;
+  font-size: 20px !important;
+  font-weight: 600;
+  line-height: 1 !important;
+  letter-spacing: 0;
+  display: inline-block;
+
+  background: linear-gradient(
+    100deg,
+    #55d9ff,
+    #8be9b5,
+    #d4ff70
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  transition: transform 0.3s ease;
+}
+
+.signature-logo:hover {
+  transform: scale(1.03);
+}
+
+.signature-logo span {
+  color: #34d399;
+  -webkit-text-fill-color: #34d399;
+}
+
+/* =================================
+  
+/* =====================================
+   NAVBAR - PROFESSIONAL SIGNATURE DESIGN
+===================================== */
+
+.modern-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+
+  background: rgba(5, 12, 29, 0.96);
+
+  border-bottom: 1px solid rgba(34, 211, 238, 0.5);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.navbar-inner {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 82px;
+
+  margin: 0 auto;
+  padding: 0 6%;
+
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* =====================================
+   SIGNATURE LOGO
+===================================== */
+
+.signature-logo {
+  display: inline-block;
+  flex-shrink: 0;
+
+  font-family: "Allura", cursive !important;
+  font-size: 36px !important;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+
+  background: linear-gradient(
+    100deg,
+    #22d3ee 0%,
+    #38bdf8 45%,
+    #34d399 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  transition: opacity 0.2s ease;
+}
+
+.signature-logo:hover {
+  opacity: 0.82;
+}
+
+.signature-logo span {
+  -webkit-text-fill-color: #34d399;
+}
+
+/* =====================================
+   ACTIVE STATUS
+===================================== */
+
+.availability-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 10px 17px;
+
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  background: rgba(8, 145, 178, 0.16);
+
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  border-radius: 50px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+
+  background: #22d3ee;
+  border-radius: 50%;
+
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+}
+
+/* =====================================
+   DESKTOP NAVIGATION
+===================================== */
+
+.desktop-nav {
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 11px;
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 11px 21px;
+
+  color: #f1f5f9;
+  font-size: 14px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  background: rgba(15, 23, 42, 0.45);
+
+  border: 1px solid rgba(129, 140, 248, 0.5);
+  border-radius: 50px;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.nav-pill:hover {
+  color: #ffffff;
+  border-color: #22d3ee;
+
+  background: rgba(34, 211, 238, 0.12);
+
+  transform: translateY(-2px);
+}
+
+.nav-pill.active {
+  color: #ffffff;
+
+  background: linear-gradient(
+    110deg,
+    #0891b2,
+    #2563eb
+  );
+
+  border-color: #22d3ee;
+
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.18);
+}
+
+/* =====================================
+   MOBILE MENU BUTTON
+===================================== */
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: auto;
+  padding: 8px;
+
+  color: #e2e8f0;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+}
+
+.mobile-menu-btn:hover {
+  color: #22d3ee;
+}
+
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
+
+.mobile-nav {
+  display: none;
+}
+
+/* =====================================
+   RESPONSIVE NAVBAR
+===================================== */
+
+@media (max-width: 1100px) {
+  .navbar-inner {
+    padding: 0 4%;
+    gap: 15px;
+  }
+
+  .signature-logo {
+    font-size: 31px !important;
+  }
+
+  .desktop-nav {
+    gap: 7px;
+  }
+
+  .nav-pill {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar-inner {
+    min-height: 72px;
+    padding: 0 5%;
+    gap: 12px;
+  }
+
+  .signature-logo {
+    font-size: 29px !important;
+  }
+
+  .availability-status {
+    padding: 8px 11px;
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 18px 16px 22px;
+
+    border-top: 1px solid rgba(34, 211, 238, 0.2);
+  }
+
+  .mobile-nav .nav-pill {
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .signature-logo {
+    font-size: 24px !important;
+  }
+
+  .availability-status {
+    padding: 7px 9px;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-pill,
+  .signature-logo {
+    transition: none;
+  }
+}
+
+
+
+
+
+/* =================================
+   PROFILE FLOATING TECH ICONS
+================================= */
+
+.profile-tech-wrapper {
+  isolation: isolate;
+  position: relative;
+}
+
+.profile-tech-icons {
+  position: absolute;
+  inset: -45px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Common Icon Style */
+
+.floating-tech {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 14px;
+
+  background: rgba(8, 13, 24, 0.88);
+
+  color: #e2e8f0;
+  font-size: 27px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+
+  animation: profile-icon-float 5s ease-in-out infinite;
+}
+
+/* React */
+
+.tech-react {
+  top: 8%;
+  left: -7%;
+  color: #61dafb;
+  animation-delay: 0s;
+}
+
+/* JavaScript */
+
+.tech-js {
+  top: 18%;
+  right: -8%;
+  color: #f0db4f;
+  animation-delay: 1s;
+}
+
+/* Next.js */
+
+.tech-next {
+  top: 48%;
+  right: -12%;
+  color: #ffffff;
+  animation-delay: 1.8s;
+}
+
+/* Node.js */
+
+.tech-node {
+  bottom: 12%;
+  right: -5%;
+  color: #68a063;
+  animation-delay: 0.7s;
+}
+
+/* C++ */
+
+.tech-cpp {
+  bottom: 5%;
+  left: -8%;
+  color: #659ad2;
+  animation-delay: 1.4s;
+}
+
+/* Linux */
+
+.tech-linux {
+  top: 48%;
+  left: -12%;
+  color: #d6b94c;
+  animation-delay: 2.2s;
+}
+
+/* Floating Animation */
+
+@keyframes profile-icon-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-13px) rotate(5deg);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 640px) {
+  .profile-tech-icons {
+    inset: -25px;
+  }
+
+  .floating-tech {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    border-radius: 10px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-tech {
+    animation: none;
+  }
+}
+
+/* =====================================
+   SKILLS MARQUEE ANIMATION
+===================================== */
+
+.skills-marquee-section {
+  position: relative;
+  background: #080d18;
+}
+
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: max-content;
+}
+
+.marquee-left {
+  animation: marquee-left 32s linear infinite;
+}
+
+.marquee-right {
+  animation: marquee-right 32s linear infinite;
+}
+
+/* Skill Card */
+
+.marquee-skill {
+  min-width: 155px;
+  height: 76px;
+
+  padding: 0 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  color: #e2e8f0;
+  font-size: 15px;
+  font-weight: 600;
+
+  background: #101827;
+  border: 1px solid #263449;
+  border-radius: 12px;
+
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.marquee-skill:hover {
+  background: #142033;
+  border-color: #34d399;
+}
+
+.marquee-skill-icon {
+  font-size: 27px;
+  color: #cbd5e1;
+  flex-shrink: 0;
+}
+
+/* Continuous Animation */
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Pause on Hover */
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .marquee-track {
+    gap: 12px;
+  }
+
+  .marquee-skill {
+    min-width: 125px;
+    height: 62px;
+    padding: 0 14px;
+    font-size: 13px;
+    gap: 9px;
+  }
+
+  .marquee-skill-icon {
+    font-size: 22px;
+  }
+
+  .marquee-left {
+    animation-duration: 25s;
+  }
+
+  .marquee-right {
+    animation-duration: 25s;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  .marquee-wrapper {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}

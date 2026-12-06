@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Cricket Dream 11",
+    "category": "Cricket Website",
+    "description": "A React-based cricket website project focused on presenting cricket-related content through a modern web interface.",
+    "technologies": ["React.js", "JavaScript", "CSS"],
+    "status": "Practice Project"
+  },
+  {
+    "id": 2,
+    "name": "Chacha & Vatija Agro",
+    "category": "Agro E-commerce",
+    "description": "A rural agro ordering website where customers can explore fish, goats and chickens and place orders.",
+    "technologies": ["React.js", "Vite", "JavaScript", "CSS"],
+    "status": "Practice Project"
+  }
+]

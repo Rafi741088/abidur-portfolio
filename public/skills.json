@@ -1,0 +1,12 @@
+
+[
+  { "name": "HTML", "level": "Frontend", "icon": "FaHtml5" },
+  { "name": "CSS", "level": "Frontend", "icon": "FaCss3Alt" },
+  { "name": "JavaScript", "level": "Frontend", "icon": "FaJs" },
+  { "name": "React.js", "level": "Frontend", "icon": "FaReact" },
+  { "name": "Next.js", "level": "Learning", "icon": "SiNextdotjs" },
+  { "name": "Node.js", "level": "Backend", "icon": "FaNodeJs" },
+  { "name": "C++", "level": "Programming", "icon": "SiCplusplus" },
+  { "name": "Linux", "level": "Tools", "icon": "SiLinux" },
+  { "name": "Git", "level": "Tools", "icon": "FaGitAlt" }
+]
